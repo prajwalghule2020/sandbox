@@ -1,0 +1,149 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// ============================================
+// Header Component — BEM + Mobile-First
+// ============================================
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: $z-header;
+    width: 100%;
+    height: $header-height-mobile;
+    background-color: $color-background;
+    border-bottom: 1px solid $color-border;
+    transition: height $transition-base;
+
+    @include respond-to('desktop') {
+        height: $header-height-desktop;
+    }
+
+    // ---- Inner container ----
+    &__container {
+        display: flex;
+        align-items: center;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        max-width: $max-content-width;
+        margin: 0 auto;
+        padding: 0 $space-md;
+
+        @include respond-to('tablet') {
+            padding: 0 $space-lg;
+        }
+
+        @include respond-to('desktop') {
+            padding: 0 $space-xl;
+        }
+
+        @include respond-to('wide') {
+            padding: 0 $space-xxl;
+        }
+    }
+
+    // ---- Brand section (logo + name) ----
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: $space-xs;
+        text-decoration: none;
+        color: $color-foreground;
+        flex-shrink: 0;
+
+        @include respond-to('tablet') {
+            gap: $space-sm;
+        }
+    }
+
+    &__logo {
+        width: 28px;
+        height: 20px;
+        flex-shrink: 0;
+
+        @include respond-to('tablet') {
+            width: 34px;
+            height: 24px;
+        }
+
+        @include respond-to('desktop') {
+            width: 40px;
+            height: 28px;
+        }
+    }
+
+    &__title {
+        font-family: $font-family-sans;
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-foreground;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-lg;
+        }
+
+        @include respond-to('desktop') {
+            font-size: $font-size-xl;
+        }
+    }
+
+    // ---- Navigation section (follows brand inline) ----
+    &__nav {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+        margin-left: $space-lg;
+
+        @include respond-to('tablet') {
+            gap: $space-md;
+            margin-left: $space-xl;
+        }
+
+        @include respond-to('desktop') {
+            gap: $space-lg;
+            margin-left: $space-xxl;
+        }
+    }
+
+    // ---- Nav link ----
+    &__link {
+        @include touch-target;
+        display: flex;
+        align-items: center;
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-muted-foreground;
+        text-decoration: none;
+        padding: $space-xxs $space-xs;
+        border-radius: 6px;
+        transition: color $transition-fast, background-color $transition-fast;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-md;
+            padding: $space-xxs $space-sm;
+        }
+
+        &:hover {
+            color: $color-foreground;
+            background-color: $color-accent;
+        }
+    }
+
+    // ---- Centered actions (Run/Submit) — desktop only ----
+    &__actions {
+        display: none;
+
+        @include respond-to('desktop') {
+            display: flex;
+            align-items: center;
+            gap: $space-sm;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+}

@@ -1,0 +1,202 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+// ============================================
+// Landing Page — Minimal, Light Theme
+// ============================================
+
+.landing {
+    width: 100%;
+    min-height: calc(100vh - #{$header-height-mobile});
+    background-color: $color-background;
+
+    @include respond-to('desktop') {
+        min-height: calc(100vh - #{$header-height-desktop});
+    }
+
+    // ---- Hero Section ----
+    &__hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: $space-xxl $space-md;
+        max-width: 720px;
+        margin: 0 auto;
+
+        @include respond-to('tablet') {
+            padding: 64px $space-lg;
+        }
+
+        @include respond-to('desktop') {
+            padding: 80px $space-xl;
+        }
+    }
+
+    &__tagline {
+        font-family: $font-family-sans;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: $color-brand;
+        margin-bottom: $space-md;
+    }
+
+    &__title {
+        font-family: $font-family-sans;
+        font-size: 1.75rem;
+        font-weight: $font-weight-bold;
+        color: $color-foreground;
+        line-height: 1.25;
+        margin: 0 0 $space-md;
+
+        @include respond-to('tablet') {
+            font-size: 2.25rem;
+        }
+
+        @include respond-to('desktop') {
+            font-size: 2.75rem;
+        }
+    }
+
+    &__subtitle {
+        font-family: $font-family-sans;
+        font-size: $font-size-md;
+        color: $color-muted-foreground;
+        line-height: 1.7;
+        margin: 0 0 $space-xl;
+        max-width: 540px;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-lg;
+        }
+    }
+
+    &__cta {
+        @include touch-target;
+        display: inline-flex;
+        align-items: center;
+        gap: $space-xs;
+        font-family: $font-family-sans;
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: #fff;
+        background-color: $color-brand;
+        border: none;
+        border-radius: 8px;
+        padding: $space-sm $space-xl;
+        cursor: pointer;
+        transition: background-color $transition-fast, transform $transition-fast;
+        text-decoration: none;
+
+        &:hover {
+            background-color: #2a01cc;
+            transform: translateY(-1px);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    // ---- Video Preview Section ----
+    &__preview {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto $space-xxl;
+        padding: 0 $space-md;
+
+        @include respond-to('tablet') {
+            padding: 0 $space-lg;
+        }
+
+        @include respond-to('desktop') {
+            padding: 0 $space-xl;
+        }
+    }
+
+    &__video-wrapper {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid $color-border;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    &__video {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+
+    // ---- Features Section ----
+    &__features {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 $space-md $space-xxl;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $space-lg;
+
+        @include respond-to('tablet') {
+            grid-template-columns: 1fr 1fr 1fr;
+            padding: 0 $space-lg 64px;
+            gap: $space-xl;
+        }
+    }
+
+    &__feature {
+        text-align: center;
+        padding: $space-lg $space-md;
+
+        @include respond-to('tablet') {
+            text-align: left;
+            padding: $space-lg 0;
+        }
+    }
+
+    &__feature-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background-color: rgba(57, 2, 255, 0.06);
+        color: $color-brand;
+        margin: 0 auto $space-sm;
+
+        @include respond-to('tablet') {
+            margin: 0 0 $space-sm;
+        }
+    }
+
+    &__feature-title {
+        font-family: $font-family-sans;
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-foreground;
+        margin: 0 0 $space-xxs;
+    }
+
+    &__feature-desc {
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        color: $color-muted-foreground;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    // ---- Footer Section ----
+    &__footer {
+        text-align: center;
+        padding: $space-xl $space-md;
+        border-top: 1px solid $color-border;
+
+        font-family: $font-family-sans;
+        font-size: $font-size-xs;
+        color: $color-muted-foreground;
+    }
+}

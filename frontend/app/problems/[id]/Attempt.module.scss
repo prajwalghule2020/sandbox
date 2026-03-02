@@ -1,0 +1,565 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// ============================================
+// Attempt Page — 3-Panel Layout, BEM + Mobile-First
+// ============================================
+
+.attempt {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100vh - #{$header-height-mobile});
+    overflow: hidden;
+    background-color: $color-background;
+
+    @include respond-to('desktop') {
+        height: calc(100vh - #{$header-height-desktop});
+        flex-direction: row;
+    }
+
+    // ---- Maximized state: code editor takes full space ----
+    &--maximized {
+
+        .attempt__description,
+        .attempt__result {
+            display: none;
+        }
+
+        .attempt__right {
+            width: 100%;
+            height: 100%;
+        }
+
+        .attempt__code {
+            height: 100%;
+        }
+    }
+
+    // ---- Description panel (left) ----
+    &__description {
+        width: 100%;
+        height: 40%;
+        overflow-y: auto;
+        border-bottom: 1px solid $color-border;
+        padding: $space-md;
+
+        @include respond-to('desktop') {
+            width: 40%;
+            height: 100%;
+            border-bottom: none;
+            border-right: 1px solid $color-border;
+            padding: $space-lg;
+        }
+
+        @include respond-to('wide') {
+            width: 38%;
+            padding: $space-xl;
+        }
+    }
+
+    // ---- Description tabs ----
+    &__tabs {
+        display: flex;
+        align-items: center;
+        gap: $space-xs;
+        margin-bottom: $space-lg;
+        border-bottom: 1px solid $color-border;
+        padding-bottom: $space-xs;
+    }
+
+    &__tab {
+        @include touch-target;
+        display: flex;
+        align-items: center;
+        gap: $space-xxs;
+        font-family: $font-family-sans;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-medium;
+        color: $color-muted-foreground;
+        background: none;
+        border: none;
+        padding: $space-xxs $space-xs;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: color $transition-fast, background-color $transition-fast;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-sm;
+        }
+
+        &:hover {
+            color: $color-foreground;
+            background-color: $color-accent;
+        }
+
+        &--active {
+            color: $color-foreground;
+            font-weight: $font-weight-semibold;
+        }
+    }
+
+    // ---- Problem title ----
+    &__title {
+        font-family: $font-family-sans;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-foreground;
+        margin: 0 0 $space-sm;
+        line-height: 1.4;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-xl;
+        }
+    }
+
+    // ---- Difficulty badge ----
+    &__difficulty {
+        display: inline-block;
+        font-family: $font-family-sans;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-medium;
+        text-transform: capitalize;
+        padding: 2px $space-xs;
+        border-radius: 4px;
+        margin-bottom: $space-lg;
+
+        &--easy {
+            color: #16a34a;
+            background-color: rgba(22, 163, 74, 0.1);
+        }
+
+        &--medium {
+            color: #d97706;
+            background-color: rgba(217, 119, 6, 0.1);
+        }
+
+        &--hard {
+            color: #dc2626;
+            background-color: rgba(220, 38, 38, 0.1);
+        }
+    }
+
+    // ---- Question text ----
+    &__question {
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        color: $color-foreground;
+        line-height: 1.7;
+        margin-bottom: $space-lg;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-md;
+        }
+    }
+
+    // ---- Table schema section ----
+    &__schema-label {
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-foreground;
+        margin-bottom: $space-xs;
+    }
+
+    &__table-name {
+        font-family: $font-family-mono;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-brand;
+        margin-bottom: $space-sm;
+    }
+
+    &__schema-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: $space-lg;
+        font-family: $font-family-mono;
+        font-size: $font-size-xs;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-sm;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: $space-xs $space-sm;
+            border: 1px solid $color-border;
+        }
+
+        th {
+            font-weight: $font-weight-semibold;
+            background-color: $color-accent;
+            color: $color-foreground;
+        }
+
+        td {
+            color: $color-muted-foreground;
+        }
+    }
+
+    // ---- Right panel (code + result) ----
+    &__right {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 60%;
+        min-height: 0;
+
+        @include respond-to('desktop') {
+            width: 60%;
+            height: 100%;
+        }
+
+        @include respond-to('wide') {
+            width: 62%;
+        }
+    }
+
+    // ---- Code panel ----
+    &__code {
+        display: flex;
+        flex-direction: column;
+        height: 60%;
+        min-height: 0;
+        border-bottom: 1px solid $color-border;
+
+        @include respond-to('desktop') {
+            height: 65%;
+        }
+    }
+
+    &__code-header {
+        @include flex-between;
+        padding: $space-xs $space-sm;
+        border-bottom: 1px solid $color-border;
+        background-color: $color-background;
+        flex-shrink: 0;
+
+        @include respond-to('tablet') {
+            padding: $space-xs $space-md;
+        }
+    }
+
+    &__code-label {
+        display: flex;
+        align-items: center;
+        gap: $space-xs;
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-foreground;
+    }
+
+    &__code-actions {
+        display: flex;
+        align-items: center;
+        gap: $space-xxs;
+    }
+
+    // Run/Submit buttons shown in code section on mobile only
+    &__code-actions-mobile {
+        display: flex;
+        align-items: center;
+        gap: $space-xxs;
+
+        @include respond-to('desktop') {
+            display: none;
+        }
+    }
+
+    &__icon-btn {
+        @include flex-center;
+        @include touch-target(36px);
+        width: 32px;
+        height: 32px;
+        background: none;
+        border: none;
+        border-radius: 4px;
+        color: $color-muted-foreground;
+        cursor: pointer;
+        transition: color $transition-fast, background-color $transition-fast;
+
+        &:hover {
+            color: $color-foreground;
+            background-color: $color-accent;
+        }
+    }
+
+    &__editor-wrapper {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        position: relative;
+    }
+
+    // ---- Hint panel (overlays right portion of editor) ----
+    &__hint-panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background-color: $color-background;
+        border-left: 1px solid $color-border;
+        display: flex;
+        flex-direction: column;
+        z-index: 10;
+        animation: slideInHint 0.2s ease-out;
+
+        @include respond-to('tablet') {
+            width: 50%;
+        }
+
+        @include respond-to('desktop') {
+            width: 40%;
+        }
+    }
+
+    &__hint-header {
+        @include flex-between;
+        padding: $space-xs $space-sm;
+        border-bottom: 1px solid $color-border;
+        flex-shrink: 0;
+    }
+
+    &__hint-title {
+        display: flex;
+        align-items: center;
+        gap: $space-xs;
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: #d97706;
+    }
+
+    &__hint-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: $space-md;
+    }
+
+    &__hint-text {
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        color: $color-foreground;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    &__hint-loading {
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        color: $color-muted-foreground;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    &__code-footer {
+        @include flex-between;
+        padding: $space-xxs $space-sm;
+        font-family: $font-family-mono;
+        font-size: $font-size-xs;
+        color: $color-muted-foreground;
+        background-color: $color-background;
+        border-top: 1px solid $color-border;
+        flex-shrink: 0;
+    }
+
+    // ---- Result panel ----
+    &__result {
+        display: flex;
+        flex-direction: column;
+        height: 40%;
+        min-height: 0;
+
+        @include respond-to('desktop') {
+            height: 35%;
+        }
+    }
+
+    &__result-header {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+        padding: $space-xs $space-sm;
+        border-bottom: 1px solid $color-border;
+        background-color: $color-background;
+        flex-shrink: 0;
+
+        @include respond-to('tablet') {
+            padding: $space-xs $space-md;
+        }
+    }
+
+    &__result-tab {
+        font-family: $font-family-sans;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-medium;
+        color: $color-muted-foreground;
+        background: none;
+        border: none;
+        padding: $space-xxs $space-xs;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: color $transition-fast;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-sm;
+        }
+
+        &--active {
+            color: $color-foreground;
+            font-weight: $font-weight-semibold;
+        }
+    }
+
+    &__result-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: $space-md;
+    }
+
+    &__result-placeholder {
+        @include flex-center;
+        height: 100%;
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        color: $color-muted-foreground;
+    }
+
+    // ---- Result table (query output) ----
+    &__result-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: $font-family-mono;
+        font-size: $font-size-xs;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-sm;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: $space-xxs $space-xs;
+            border: 1px solid $color-border;
+            white-space: nowrap;
+        }
+
+        th {
+            font-weight: $font-weight-semibold;
+            background-color: $color-accent;
+            color: $color-foreground;
+        }
+
+        td {
+            color: $color-foreground;
+        }
+    }
+
+    // ---- Validation result ----
+    &__validation {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+        margin-bottom: $space-md;
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+
+        &--pass {
+            color: #16a34a;
+        }
+
+        &--fail {
+            color: #dc2626;
+        }
+    }
+
+    // ---- Error display ----
+    &__error {
+        font-family: $font-family-mono;
+        font-size: $font-size-sm;
+        color: #dc2626;
+        padding: $space-sm;
+        background-color: rgba(220, 38, 38, 0.05);
+        border-radius: 4px;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    // ---- Loading state ----
+    &__loading {
+        @include flex-center;
+        width: 100%;
+        height: 100%;
+        font-family: $font-family-sans;
+        font-size: $font-size-md;
+        color: $color-muted-foreground;
+    }
+
+    // ---- Header action buttons (Run / Submit) ----
+    &__header-btn {
+        @include touch-target;
+        display: inline-flex;
+        align-items: center;
+        gap: $space-xxs;
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-foreground;
+        background: transparent;
+        border: 1px solid $color-border;
+        border-radius: 6px;
+        padding: $space-xxs $space-sm;
+        cursor: pointer;
+        transition: background-color $transition-fast, border-color $transition-fast;
+
+        &:hover {
+            background-color: $color-accent;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        // Submit button — green accent
+        &--submit {
+            color: #fff;
+            background-color: #16a34a;
+            border-color: #16a34a;
+
+            &:hover {
+                background-color: #15803d;
+                border-color: #15803d;
+            }
+        }
+    }
+}
+
+// Animations for the hint panel
+@keyframes slideInHint {
+    from {
+        transform: translateX(20%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}

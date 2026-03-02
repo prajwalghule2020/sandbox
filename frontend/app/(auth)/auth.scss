@@ -1,0 +1,81 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.auth-page {
+    display: flex;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background);
+    padding: 1rem;
+
+    &__container {
+        width: 100%;
+        max-width: 400px;
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+        @include respond-to('tablet') {
+            padding: 3rem;
+            max-width: 450px;
+        }
+    }
+
+    &__header {
+        text-align: center;
+        margin-bottom: 2rem;
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+        p {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+    }
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+            color: var(--foreground);
+        }
+    }
+
+    &__submit {
+        margin-top: 1rem;
+        width: 100%;
+        @include touch-target(44px);
+    }
+
+    &__footer {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.875rem;
+        color: var(--muted-foreground);
+
+        a {
+            color: var(--primary);
+            text-decoration: underline;
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+}

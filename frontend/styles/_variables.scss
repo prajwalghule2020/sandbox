@@ -1,0 +1,71 @@
+// ============================================
+// SCSS Variables — Design Tokens
+// ============================================
+
+// ---- Breakpoints (mobile-first) ----
+$bp-mobile: 320px;
+$bp-tablet: 641px;
+$bp-desktop: 1024px;
+$bp-wide: 1281px;
+
+// ---- Spacing ----
+$space-xxs: 4px;
+$space-xs: 8px;
+$space-sm: 12px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 32px;
+$space-xxl: 48px;
+
+// ---- Typography ----
+$font-family-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+$font-family-mono: var(--font-geist-mono), monospace;
+
+$font-size-xs: 0.75rem;   // 12px
+$font-size-sm: 0.875rem;  // 14px
+$font-size-md: 1rem;      // 16px
+$font-size-lg: 1.125rem;  // 18px
+$font-size-xl: 1.25rem;   // 20px
+$font-size-2xl: 1.5rem;   // 24px
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// ---- Colors (referencing CSS custom properties from globals.css) ----
+$color-background: var(--background);
+$color-foreground: var(--foreground);
+$color-primary: var(--primary);
+$color-primary-foreground: var(--primary-foreground);
+$color-secondary: var(--secondary);
+$color-secondary-foreground: var(--secondary-foreground);
+$color-muted: var(--muted);
+$color-muted-foreground: var(--muted-foreground);
+$color-accent: var(--accent);
+$color-accent-foreground: var(--accent-foreground);
+$color-border: var(--border);
+$color-ring: var(--ring);
+
+// ---- Brand ----
+$color-brand: #3902FF;
+
+// ---- Layout ----
+$header-height-mobile: 56px;
+$header-height-desktop: 64px;
+$max-content-width: 1440px;
+
+// ---- Touch ----
+$touch-target-min: 44px;
+
+// ---- Z-index ----
+$z-header: 100;
+
+// ---- Border radius ----
+$radius-sm: var(--radius-sm);
+$radius-md: var(--radius-md);
+$radius-lg: var(--radius-lg);
+
+// ---- Transitions ----
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;

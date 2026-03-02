@@ -1,0 +1,26 @@
+// ============================================
+// Minimal Reset for Custom Components
+// (does not conflict with Tailwind base)
+// ============================================
+
+// Ensure consistent box-sizing
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+// Remove default margins on common elements used in header
+header,
+nav {
+    margin: 0;
+    padding: 0;
+}
+
+// Ensure images don't overflow
+img,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}

@@ -1,0 +1,212 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// ============================================
+// Problems Page — BEM + Mobile-First
+// ============================================
+
+.problems {
+    width: 100%;
+    min-height: calc(100vh - #{$header-height-mobile});
+    background-color: $color-background;
+    padding: $space-md;
+
+    @include respond-to('desktop') {
+        min-height: calc(100vh - #{$header-height-desktop});
+        padding: $space-xl $space-lg;
+    }
+
+    @include respond-to('wide') {
+        padding: $space-xl $space-xxl;
+    }
+
+    // ---- Container ----
+    &__container {
+        width: 100%;
+        max-width: $max-content-width;
+        margin: 0 auto;
+    }
+
+    // ---- Page heading ----
+    &__heading {
+        font-family: $font-family-sans;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        color: $color-foreground;
+        margin: 0 0 $space-lg;
+        letter-spacing: -0.01em;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-2xl;
+            margin-bottom: $space-xl;
+        }
+    }
+
+    // ---- Problem list ----
+    &__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid $color-border;
+    }
+
+    // ---- Individual row ----
+    &__row {
+        @include flex-between;
+        gap: $space-sm;
+        min-height: 52px;
+        padding: $space-sm $space-md;
+        border-bottom: 1px solid $color-border;
+        transition: background-color $transition-fast;
+        cursor: pointer;
+
+        @include respond-to('tablet') {
+            padding: $space-md $space-lg;
+            min-height: 56px;
+        }
+
+        @include respond-to('desktop') {
+            padding: $space-md $space-xl;
+        }
+
+        &:hover {
+            background-color: $color-accent;
+        }
+    }
+
+    // ---- Left section: indicator + title ----
+    &__info {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+        flex: 1;
+        min-width: 0;
+
+        @include respond-to('tablet') {
+            gap: $space-md;
+        }
+    }
+
+    &__indicator {
+        @include flex-center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid $color-border;
+        flex-shrink: 0;
+
+        @include respond-to('tablet') {
+            width: 22px;
+            height: 22px;
+        }
+    }
+
+    &__title {
+        font-family: $font-family-sans;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-foreground;
+        @include text-truncate;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-md;
+        }
+    }
+
+    // ---- Right section: solution + difficulty ----
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: $space-md;
+        flex-shrink: 0;
+
+        @include respond-to('tablet') {
+            gap: $space-xl;
+        }
+
+        @include respond-to('desktop') {
+            gap: $space-xxl;
+        }
+    }
+
+    &__solution {
+        display: none;
+
+        @include respond-to('tablet') {
+            display: flex;
+            align-items: center;
+            gap: $space-xxs;
+            font-family: $font-family-sans;
+            font-size: $font-size-sm;
+            color: $color-muted-foreground;
+            text-decoration: none;
+            @include touch-target;
+
+            &:hover {
+                color: $color-foreground;
+            }
+        }
+    }
+
+    &__solution-icon {
+        width: 16px;
+        height: 16px;
+        opacity: 0.6;
+    }
+
+    // ---- Difficulty badge ----
+    &__difficulty {
+        font-family: $font-family-sans;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-medium;
+        text-transform: capitalize;
+        min-width: 48px;
+        text-align: center;
+
+        @include respond-to('tablet') {
+            font-size: $font-size-sm;
+            min-width: 56px;
+        }
+
+        &--easy {
+            color: #16a34a; // green
+        }
+
+        &--medium {
+            color: #d97706; // amber
+        }
+
+        &--hard {
+            color: #dc2626; // red
+        }
+    }
+
+    // ---- Loading state ----
+    &__loading {
+        @include flex-center;
+        min-height: 200px;
+        font-family: $font-family-sans;
+        font-size: $font-size-md;
+        color: $color-muted-foreground;
+    }
+
+    // ---- Error state ----
+    &__error {
+        @include flex-center;
+        flex-direction: column;
+        gap: $space-md;
+        min-height: 200px;
+        font-family: $font-family-sans;
+        font-size: $font-size-md;
+        color: $color-muted-foreground;
+    }
+
+    // ---- Empty state ----
+    &__empty {
+        @include flex-center;
+        min-height: 200px;
+        font-family: $font-family-sans;
+        font-size: $font-size-md;
+        color: $color-muted-foreground;
+    }
+}
